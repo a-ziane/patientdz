@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient DZ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell" aria-label="Patient DZ mobile app">
+      <header class="topbar">
+        <img class="brand-logo" src="assets/logo-mark.png" alt="Patient DZ" />
+        <strong>Patient DZ</strong>
+      </header>
+
+      <section class="screen active" id="start-screen" data-screen="start" aria-labelledby="start-title"></section>
+      <section class="screen" id="signup-screen" data-screen="signup" aria-labelledby="signup-title"></section>
+      <section class="screen" id="login-screen" data-screen="login" aria-labelledby="login-title"></section>
+      <section class="screen" id="forgot-screen" data-screen="forgot" aria-labelledby="forgot-title"></section>
+      <section class="screen" id="home-screen" data-screen="home" aria-labelledby="home-title"></section>
+      <section class="screen" id="search-screen" data-screen="search" aria-labelledby="search-title"></section>
+      <section class="screen" id="booking-screen" data-screen="booking" aria-labelledby="booking-title"></section>
+      <section class="screen" id="appointments-screen" data-screen="appointments" aria-labelledby="appointments-title"></section>
+      <section class="screen" id="queue-screen" data-screen="queue" aria-labelledby="queue-title"></section>
+      <section class="screen" id="profile-screen" data-screen="profile" aria-labelledby="profile-title"></section>
+
+      <nav class="tabbar hidden" aria-label="Primary navigation">
+        <button class="tab active" data-target="home" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z" /></svg>
+          <span>Home</span>
+        </button>
+        <button class="tab" data-target="search" aria-label="Search doctors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" /></svg>
+          <span>Search</span>
+        </button>
+        <button class="tab" data-target="appointments" aria-label="Appointments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+          <span>Appts</span>
+        </button>
+        <button class="tab" data-target="queue" aria-label="Queue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+          <span>Queue</span>
+        </button>
+        <button class="tab" data-target="profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" /></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
