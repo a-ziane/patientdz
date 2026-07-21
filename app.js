@@ -690,19 +690,6 @@ function renderHome() {
 }
 
 function renderSearch() {
-  if (!doctors.length) {
-    screens.search.innerHTML = `
-      <div class="page-head">
-        <div>
-          <h1 id="search-title">Search doctors</h1>
-          <p>No verified doctors are available yet. Add doctor records in Supabase or the doctor platform.</p>
-        </div>
-      </div>
-      <p class="empty">Doctor directory is connected to Supabase and waiting for verified doctors.</p>
-    `;
-    return;
-  }
-
   const specialties = ["All", ...new Set(doctors.map((doctor) => doctor.specialty))];
   const locations = ["All", ...new Set(doctors.map((doctor) => doctor.location))];
   const filteredDoctors = doctors.filter((doctor) => {
@@ -730,12 +717,12 @@ function renderSearch() {
         <input id="doctor-search" value="${escapeHtml(searchQuery)}" placeholder="Search by doctor, specialty, city" />
       </label>
       <div class="filter-row">
-        <select id="specialty-filter" aria-label="Specialty">${options(specialties, selectedSpecialty)}</select>
-        <select id="location-filter" aria-label="Location">${options(locations, selectedLocation)}</select>
+        <select id="specialty-filter" aria-label="Specialty" ${doctors.length ? "" : "disabled"}>${options(specialties, selectedSpecialty)}</select>
+        <select id="location-filter" aria-label="Location" ${doctors.length ? "" : "disabled"}>${options(locations, selectedLocation)}</select>
       </div>
     </div>
     <div class="result-grid">
-      ${filteredDoctors.map(doctorCard).join("") || `<p class="empty">No doctors match these filters.</p>`}
+      ${filteredDoctors.map(doctorCard).join("") || `<p class="empty">${doctors.length ? "No doctors match these filters." : "Doctor directory is connected to Supabase and waiting for verified doctors."}</p>`}
     </div>
   `;
 
