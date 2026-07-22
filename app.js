@@ -84,6 +84,361 @@ let selectedDoctorId = null;
 let selectedDateIso = null;
 let selectedSlot = null;
 let appointmentFilter = "All";
+let currentLanguage = localStorage.getItem("patientdz-language") || "fr";
+
+const translations = {
+  fr: {
+    startEyebrow: "Depuis 2026",
+    startTitle: "Des rendez-vous médicaux simplifiés.",
+    startDescription: "Patient DZ aide les patients en Algérie à trouver des médecins, réserver des rendez-vous, s'enregistrer et suivre leur file d'attente depuis une application web mobile.",
+    features: "Fonctionnalités",
+    price: "500 DA / an",
+    featureSearch: "Rechercher des médecins et dentistes par spécialité ou ville.",
+    featureBook: "Réserver des créneaux disponibles sans appeler.",
+    featureTrack: "Suivre les visites en attente, à venir, passées et annulées.",
+    featureQueue: "S'enregistrer et suivre sa position dans la file.",
+    createAccount: "Créer un compte",
+    alreadyHaveAccount: "J'ai déjà un compte",
+    contactUs: "Contactez-nous",
+    signupTitle: "Créer un compte",
+    signupDescription: "Commencez avec Patient DZ pour 500 DA par an.",
+    fullName: "Nom complet",
+    email: "Email",
+    phone: "Téléphone",
+    password: "Mot de passe",
+    signIn: "S'inscrire",
+    alreadyHaveAccountQuestion: "Vous avez déjà un compte ?",
+    logIn: "Se connecter",
+    loginTitle: "Connexion",
+    loginDescription: "Bon retour sur Patient DZ.",
+    forgotPassword: "Mot de passe oublié ?",
+    dontHaveAccountQuestion: "Vous n'avez pas de compte ?",
+    resetPassword: "Réinitialiser le mot de passe",
+    resetDescription: "Entrez votre email pour recevoir un lien de réinitialisation.",
+    sendResetLink: "Envoyer le lien",
+    rememberedIt: "Vous vous en souvenez ?",
+    patientDashboard: "Tableau de bord patient",
+    welcome: "Bienvenue",
+    home: "Accueil",
+    homeDescription: "Gérez vos rendez-vous et suivez votre place dans la file.",
+    todaysAppointment: "Rendez-vous d'aujourd'hui",
+    noAppointmentToday: "Aucun rendez-vous aujourd'hui.",
+    checkIn: "S'enregistrer",
+    queue: "File",
+    searchDoctors: "Rechercher des médecins",
+    seeAppointments: "Voir les rendez-vous",
+    upcomingOrPending: "à venir ou en attente",
+    findDoctorsAlgeria: "Trouvez des médecins et dentistes partout en Algérie.",
+    findDoctorsAcross: "Trouver des médecins en Algérie",
+    searchPlaceholder: "Rechercher par médecin, spécialité, ville",
+    all: "Tous",
+    noDoctorsMatch: "Aucun médecin ne correspond à ces filtres.",
+    noVerifiedDoctors: "L'annuaire est connecté à Supabase et attend des médecins vérifiés.",
+    checkAvailability: "Voir les disponibilités",
+    book: "Réserver",
+    pickDayTime: "Choisissez un jour et une heure disponibles.",
+    back: "Retour",
+    contact: "Contact",
+    chooseDay: "Choisir un jour",
+    chooseTime: "Choisir une heure",
+    doctorNotWorking: "Ce médecin ne travaille pas le jour sélectionné.",
+    confirmAppointment: "Confirmer le rendez-vous",
+    bookingApproval: "Votre réservation attend l'approbation du médecin.",
+    appointments: "Rendez-vous",
+    appointmentsDescription: "Consultez vos réservations, enregistrez-vous ou annulez quand c'est autorisé.",
+    past: "Passés",
+    pending: "En attente",
+    upcoming: "À venir",
+    cancelled: "Annulés",
+    noAppointmentsView: "Aucun rendez-vous dans cette vue.",
+    cancel: "Annuler",
+    cancelLocked: "L'annulation est bloquée dans les 48 heures avant le rendez-vous.",
+    queueDescription: "Suivez le statut de votre visite après l'enregistrement.",
+    noActiveQueue: "Aucune file active. Enregistrez-vous depuis le rendez-vous d'aujourd'hui quand il est disponible.",
+    map: "Carte",
+    status: "Statut",
+    queueNote: "Votre place change quand le médecin met à jour le statut des patients.",
+    profile: "Profil",
+    profileDescription: "Mettez à jour les informations personnelles stockées sur cet appareil.",
+    language: "Langue",
+    french: "Français",
+    arabic: "Arabe",
+    english: "Anglais",
+    otherInfo: "Autres informations",
+    confirm: "Confirmer",
+    changePassword: "Changer le mot de passe",
+    logout: "Déconnexion",
+    selected: "Sélectionné",
+    soon: "Bientôt",
+    booked: "Réservation envoyée",
+    profileUpdated: "Profil mis à jour",
+    languageUpdated: "Langue mise à jour",
+    loggedOut: "Déconnecté",
+    checkedIn: "Enregistré",
+    confirmed: "Confirmé",
+    waiting: "En attente",
+    inConsultation: "En consultation",
+    checkedOut: "Sorti",
+    notCheckedIn: "Non enregistré",
+    at: "à",
+    doctor: "Médecin",
+    contactUnavailable: "Contact indisponible",
+    setupSupabaseToast: "Ajoutez l'URL Supabase et la clé anon dans supabase-config.js",
+    confirmEmailTitle: "Confirmez votre email",
+    confirmEmailBody: "Nous avons envoyé un lien de confirmation à",
+    ok: "OK",
+    loggedIn: "Connecté",
+    resetEmailSent: "Email de réinitialisation envoyé",
+    noDoctorSelected: "Aucun médecin sélectionné.",
+    mapPlaceholder: "La carte sera connectée plus tard.",
+    passwordBackend: "Le changement de mot de passe nécessite l'authentification backend.",
+    contactUsTitle: "Contactez-nous",
+    connectSupabaseTitle: "Connecter Supabase",
+    connectSupabaseBody: "Ajoutez l'URL du projet Supabase et la clé anon dans supabase-config.js, puis actualisez cette page.",
+    cancelAppointmentTitle: "Annuler le rendez-vous ?",
+    no: "Non",
+    yesCancel: "Oui, annuler",
+    appointmentCanceledTitle: "Rendez-vous annulé",
+    bookAnother: "Réserver un autre",
+    checkedInToday: "Enregistré pour le rendez-vous d'aujourd'hui",
+    contactDoctorTitle: "Contacter le médecin",
+    algeria: "Algérie",
+  },
+  ar: {
+    startEyebrow: "منذ 2026",
+    startTitle: "حجوزات طبية أسهل.",
+    startDescription: "يساعد Patient DZ المرضى في الجزائر على إيجاد الأطباء وحجز المواعيد وتسجيل الحضور ومتابعة الدور من تطبيق ويب مناسب للهاتف.",
+    features: "المزايا",
+    price: "500 دج / سنة",
+    featureSearch: "البحث عن الأطباء وأطباء الأسنان حسب التخصص أو المدينة.",
+    featureBook: "حجز المواعيد المتاحة بدون اتصال.",
+    featureTrack: "متابعة المواعيد المعلقة والقادمة والسابقة والملغاة.",
+    featureQueue: "تسجيل الحضور ومتابعة مكانك في الدور.",
+    createAccount: "إنشاء حساب",
+    alreadyHaveAccount: "لدي حساب بالفعل",
+    contactUs: "اتصل بنا",
+    signupTitle: "إنشاء حساب",
+    signupDescription: "ابدأ استخدام Patient DZ مقابل 500 دج سنويا.",
+    fullName: "الاسم الكامل",
+    email: "البريد الإلكتروني",
+    phone: "الهاتف",
+    password: "كلمة المرور",
+    signIn: "تسجيل",
+    alreadyHaveAccountQuestion: "لديك حساب بالفعل؟",
+    logIn: "تسجيل الدخول",
+    loginTitle: "تسجيل الدخول",
+    loginDescription: "مرحبا بعودتك إلى Patient DZ.",
+    forgotPassword: "نسيت كلمة المرور؟",
+    dontHaveAccountQuestion: "ليس لديك حساب؟",
+    resetPassword: "إعادة تعيين كلمة المرور",
+    resetDescription: "أدخل بريدك الإلكتروني لإرسال رابط إعادة التعيين.",
+    sendResetLink: "إرسال الرابط",
+    rememberedIt: "تذكرتها؟",
+    patientDashboard: "لوحة تحكم المريض",
+    welcome: "مرحبا",
+    home: "الرئيسية",
+    homeDescription: "قم بإدارة مواعيدك ومتابعة مكانك في الدور.",
+    todaysAppointment: "موعد اليوم",
+    noAppointmentToday: "لا يوجد موعد اليوم.",
+    checkIn: "تسجيل الحضور",
+    queue: "الدور",
+    searchDoctors: "البحث عن الأطباء",
+    seeAppointments: "عرض المواعيد",
+    upcomingOrPending: "قادمة أو معلقة",
+    findDoctorsAlgeria: "ابحث عن الأطباء وأطباء الأسنان في كل الجزائر.",
+    findDoctorsAcross: "ابحث عن أطباء في الجزائر",
+    searchPlaceholder: "ابحث باسم الطبيب أو التخصص أو المدينة",
+    all: "الكل",
+    noDoctorsMatch: "لا يوجد أطباء مطابقون لهذه الفلاتر.",
+    noVerifiedDoctors: "دليل الأطباء متصل بـ Supabase وينتظر أطباء موثقين.",
+    checkAvailability: "عرض التوفر",
+    book: "احجز",
+    pickDayTime: "اختر يوما ووقتا متاحين.",
+    back: "رجوع",
+    contact: "اتصال",
+    chooseDay: "اختر يوما",
+    chooseTime: "اختر وقتا",
+    doctorNotWorking: "هذا الطبيب لا يعمل في اليوم المختار.",
+    confirmAppointment: "تأكيد الموعد",
+    bookingApproval: "حجزك ينتظر موافقة الطبيب.",
+    appointments: "المواعيد",
+    appointmentsDescription: "راجع حجوزاتك أو سجل حضورك أو ألغ عند السماح.",
+    past: "السابقة",
+    pending: "معلقة",
+    upcoming: "قادمة",
+    cancelled: "ملغاة",
+    noAppointmentsView: "لا توجد مواعيد في هذا العرض.",
+    cancel: "إلغاء",
+    cancelLocked: "الإلغاء غير مسموح خلال 48 ساعة قبل الموعد.",
+    queueDescription: "تابع حالة زيارتك بعد تسجيل الحضور.",
+    noActiveQueue: "لا يوجد دور نشط. سجل الحضور من موعد اليوم عندما يصبح متاحا.",
+    map: "الخريطة",
+    status: "الحالة",
+    queueNote: "يتغير مكانك عندما يحدث الطبيب حالة المرضى.",
+    profile: "الملف الشخصي",
+    profileDescription: "حدّث المعلومات الشخصية المخزنة على هذا الجهاز.",
+    language: "اللغة",
+    french: "الفرنسية",
+    arabic: "العربية",
+    english: "الإنجليزية",
+    otherInfo: "معلومات أخرى",
+    confirm: "تأكيد",
+    changePassword: "تغيير كلمة المرور",
+    logout: "تسجيل الخروج",
+    selected: "مختار",
+    soon: "قريبا",
+    booked: "تم إرسال الحجز",
+    profileUpdated: "تم تحديث الملف الشخصي",
+    languageUpdated: "تم تحديث اللغة",
+    loggedOut: "تم تسجيل الخروج",
+    checkedIn: "تم تسجيل الحضور",
+    confirmed: "مؤكد",
+    waiting: "في الانتظار",
+    inConsultation: "في الاستشارة",
+    checkedOut: "تم الخروج",
+    notCheckedIn: "لم يسجل الحضور",
+    at: "على الساعة",
+    doctor: "طبيب",
+    contactUnavailable: "الاتصال غير متاح",
+    setupSupabaseToast: "أضف رابط Supabase ومفتاح anon في supabase-config.js",
+    confirmEmailTitle: "أكد بريدك الإلكتروني",
+    confirmEmailBody: "أرسلنا رابط تأكيد إلى",
+    ok: "حسنا",
+    loggedIn: "تم تسجيل الدخول",
+    resetEmailSent: "تم إرسال بريد إعادة التعيين",
+    noDoctorSelected: "لم يتم اختيار طبيب.",
+    mapPlaceholder: "سيتم ربط الخريطة لاحقا.",
+    passwordBackend: "تغيير كلمة المرور يحتاج مصادقة خلفية.",
+    contactUsTitle: "اتصل بنا",
+    connectSupabaseTitle: "ربط Supabase",
+    connectSupabaseBody: "أضف رابط مشروع Supabase ومفتاح anon في supabase-config.js ثم حدّث الصفحة.",
+    cancelAppointmentTitle: "إلغاء الموعد؟",
+    no: "لا",
+    yesCancel: "نعم، إلغاء",
+    appointmentCanceledTitle: "تم إلغاء الموعد",
+    bookAnother: "احجز موعدا آخر",
+    checkedInToday: "تم تسجيل الحضور لموعد اليوم",
+    contactDoctorTitle: "اتصل بالطبيب",
+    algeria: "الجزائر",
+  },
+  en: {
+    startEyebrow: "Since 2026",
+    startTitle: "Healthcare bookings made simple.",
+    startDescription: "Patient DZ helps patients in Algeria find doctors, book appointments, check in, and follow their queue from one mobile-first web app.",
+    features: "Features",
+    price: "500 DA / year",
+    featureSearch: "Search doctors and dentists by specialty or city.",
+    featureBook: "Book available appointment slots without calling.",
+    featureTrack: "Track pending, upcoming, past, and canceled visits.",
+    featureQueue: "Check in and follow your queue position.",
+    createAccount: "Create Account",
+    alreadyHaveAccount: "Already Have an Account",
+    contactUs: "Contact Us",
+    signupTitle: "Create account",
+    signupDescription: "Start using Patient DZ for 500 DA a year.",
+    fullName: "Full name",
+    email: "Email",
+    phone: "Phone",
+    password: "Password",
+    signIn: "Sign In",
+    alreadyHaveAccountQuestion: "Already have an account?",
+    logIn: "Log in",
+    loginTitle: "Log in",
+    loginDescription: "Welcome back to Patient DZ.",
+    forgotPassword: "Forgot password?",
+    dontHaveAccountQuestion: "Don't have an account?",
+    resetPassword: "Reset password",
+    resetDescription: "Enter your email to prepare a password reset flow.",
+    sendResetLink: "Send Reset Link",
+    rememberedIt: "Remembered it?",
+    patientDashboard: "Patient Dashboard",
+    welcome: "Welcome",
+    home: "Home",
+    homeDescription: "Manage appointments and follow your place in the queue.",
+    todaysAppointment: "Today's Appointment",
+    noAppointmentToday: "No appointment today.",
+    checkIn: "Check In",
+    queue: "Queue",
+    searchDoctors: "Search doctors",
+    seeAppointments: "See appointments",
+    upcomingOrPending: "upcoming or pending",
+    findDoctorsAlgeria: "Find doctors and dentists all around Algeria.",
+    findDoctorsAcross: "Find doctors across Algeria",
+    searchPlaceholder: "Search by doctor, specialty, city",
+    all: "All",
+    noDoctorsMatch: "No doctors match these filters.",
+    noVerifiedDoctors: "Doctor directory is connected to Supabase and waiting for verified doctors.",
+    checkAvailability: "Check availability",
+    book: "Book",
+    pickDayTime: "Pick an available day and time.",
+    back: "Back",
+    contact: "Contact",
+    chooseDay: "Choose a day",
+    chooseTime: "Choose a time",
+    doctorNotWorking: "This doctor does not work on the selected day.",
+    confirmAppointment: "Confirm Appointment",
+    bookingApproval: "Your booking waits for the doctor's approval.",
+    appointments: "Appointments",
+    appointmentsDescription: "Review bookings, check in, or cancel when allowed.",
+    past: "Past",
+    pending: "Pending",
+    upcoming: "Upcoming",
+    cancelled: "Cancelled",
+    noAppointmentsView: "No appointments in this view.",
+    cancel: "Cancel",
+    cancelLocked: "Cancel is locked inside 48 hours of the appointment.",
+    queueDescription: "Follow your visit status after check-in.",
+    noActiveQueue: "No active queue yet. Check in from today's appointment when it is available.",
+    map: "Map",
+    status: "Status",
+    queueNote: "Your place changes when the doctor updates patient status.",
+    profile: "Profile",
+    profileDescription: "Update personal information stored on this device.",
+    language: "Language",
+    french: "French",
+    arabic: "Arabic",
+    english: "English",
+    otherInfo: "Other information",
+    confirm: "Confirm",
+    changePassword: "Change Password",
+    logout: "Logout",
+    selected: "Selected",
+    soon: "Soon",
+    booked: "Booking submitted",
+    profileUpdated: "Profile updated",
+    languageUpdated: "Language updated",
+    loggedOut: "Logged out",
+    checkedIn: "Checked in",
+    confirmed: "Confirmed",
+    waiting: "Waiting",
+    inConsultation: "In consultation",
+    checkedOut: "Checked out",
+    notCheckedIn: "Not checked in",
+    at: "at",
+    doctor: "Doctor",
+    contactUnavailable: "Contact unavailable",
+    setupSupabaseToast: "Add Supabase URL and anon key in supabase-config.js",
+    confirmEmailTitle: "Confirm your email",
+    confirmEmailBody: "We sent a confirmation link to",
+    ok: "OK",
+    loggedIn: "Logged in",
+    resetEmailSent: "Password reset email sent",
+    noDoctorSelected: "No doctor selected.",
+    mapPlaceholder: "Map preview is a placeholder until maps are connected.",
+    passwordBackend: "Password change needs backend auth later.",
+    contactUsTitle: "Contact us",
+    connectSupabaseTitle: "Connect Supabase",
+    connectSupabaseBody: "Add your Supabase project URL and anon key in supabase-config.js, then refresh this page.",
+    cancelAppointmentTitle: "Cancel appointment?",
+    no: "No",
+    yesCancel: "Yes, cancel",
+    appointmentCanceledTitle: "Appointment canceled",
+    bookAnother: "Book another",
+    checkedInToday: "Checked in for today's appointment",
+    contactDoctorTitle: "Contact doctor",
+    algeria: "Algeria",
+  },
+};
 
 const screens = {
   start: document.getElementById("start-screen"),
@@ -114,7 +469,7 @@ async function initApp() {
 
   if (!supabaseClient) {
     navigate("start");
-    toast("Add Supabase URL and anon key in supabase-config.js");
+    toast(t("setupSupabaseToast"));
     return;
   }
 
@@ -384,10 +739,10 @@ function fromSupabaseDoctor(doctor) {
   return {
     id: doctor.id,
     clinicId: clinic.id,
-    name: profile.full_name || "Doctor",
-    specialty: doctor.specialty || "Doctor",
-    location: clinic.city || clinic.wilaya || "Algeria",
-    bio: doctor.bio || "Verified Patient DZ doctor.",
+    name: profile.full_name || t("doctor"),
+    specialty: doctor.specialty || t("doctor"),
+    location: clinic.city || clinic.wilaya || t("algeria"),
+    bio: doctor.bio || t("doctor"),
     days,
     slots,
     workingDays: workingDays.map((day) => ({
@@ -395,7 +750,7 @@ function fromSupabaseDoctor(doctor) {
       slots: makeSlotsFromWorkingDay(day),
     })),
     booked: [],
-    contact: clinic.phone || profile.phone || profile.email || "Contact unavailable",
+    contact: clinic.phone || profile.phone || profile.email || t("contactUnavailable"),
     address: clinic.address || "",
     price: doctor.consultation_price,
   };
@@ -428,6 +783,7 @@ function fromSupabaseAppointment(appointment) {
 }
 
 function render() {
+  applyLanguage();
   renderStart();
   renderSignup();
   renderLogin();
@@ -438,6 +794,35 @@ function render() {
   renderAppointments();
   renderQueue();
   renderProfile();
+}
+
+function t(key) {
+  return translations[currentLanguage]?.[key] || translations.fr[key] || key;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  const navLabels = {
+    home: t("home"),
+    search: t("searchDoctors"),
+    appointments: t("appointments"),
+    queue: t("queue"),
+    profile: t("profile"),
+  };
+  document.querySelectorAll(".tab").forEach((button) => {
+    const label = button.querySelector("span");
+    if (label) label.textContent = navLabels[button.dataset.target] || label.textContent;
+    button.setAttribute("aria-label", navLabels[button.dataset.target] || label?.textContent || "");
+  });
+}
+
+function setLanguage(language) {
+  currentLanguage = language;
+  localStorage.setItem("patientdz-language", language);
+  render();
+  navigate(currentScreen);
+  toast(t("languageUpdated"));
 }
 
 function navigate(screen) {
@@ -458,30 +843,30 @@ function renderStart() {
     <div class="auth-page">
       <section class="start-hero">
         <img class="start-logo" src="assets/logo-mark.png" alt="Patient DZ" />
-        <p class="eyebrow">Since 2026</p>
-        <h1 id="start-title">Healthcare bookings made simple.</h1>
-        <p>Patient DZ helps patients in Algeria find doctors, book appointments, check in, and follow their queue from one mobile-first web app.</p>
+        <p class="eyebrow">${t("startEyebrow")}</p>
+        <h1 id="start-title">${t("startTitle")}</h1>
+        <p>${t("startDescription")}</p>
       </section>
 
       <section class="feature-panel" aria-label="Features and price">
         <div class="row">
-          <h2>Features</h2>
-          <span class="price">500 DA / year</span>
+          <h2>${t("features")}</h2>
+          <span class="price">${t("price")}</span>
         </div>
         <ul class="feature-list">
-          <li>Search doctors and dentists by specialty or city.</li>
-          <li>Book available appointment slots without calling.</li>
-          <li>Track pending, upcoming, past, and canceled visits.</li>
-          <li>Check in and follow your queue position.</li>
+          <li>${t("featureSearch")}</li>
+          <li>${t("featureBook")}</li>
+          <li>${t("featureTrack")}</li>
+          <li>${t("featureQueue")}</li>
         </ul>
       </section>
 
       <div class="auth-actions">
-        <button class="button" data-nav="signup">Create Account</button>
-        <button class="ghost" data-nav="login">Already Have an Account</button>
+        <button class="button" data-nav="signup">${t("createAccount")}</button>
+        <button class="ghost" data-nav="login">${t("alreadyHaveAccount")}</button>
       </div>
 
-      <button class="link-button contact-link" data-action="contact-us">Contact Us</button>
+      <button class="link-button contact-link" data-action="contact-us">${t("contactUs")}</button>
     </div>
   `;
 
@@ -493,28 +878,28 @@ function renderSignup() {
     <div class="auth-page">
       <section class="auth-card">
         <img class="auth-logo" src="assets/logo-mark.png" alt="Patient DZ" />
-        <h1 id="signup-title">Create account</h1>
-        <p class="meta">Start using Patient DZ for 500 DA a year.</p>
+        <h1 id="signup-title">${t("signupTitle")}</h1>
+        <p class="meta">${t("signupDescription")}</p>
         <form class="auth-form" data-auth-form="signup">
           <div class="field">
-            <label for="signup-name">Full name</label>
+            <label for="signup-name">${t("fullName")}</label>
             <input id="signup-name" name="name" autocomplete="name" required />
           </div>
           <div class="field">
-            <label for="signup-email">Email</label>
+            <label for="signup-email">${t("email")}</label>
             <input id="signup-email" name="email" type="email" autocomplete="email" required />
           </div>
           <div class="field">
-            <label for="signup-phone">Phone</label>
+            <label for="signup-phone">${t("phone")}</label>
             <input id="signup-phone" name="phone" autocomplete="tel" required />
           </div>
           <div class="field">
-            <label for="signup-password">Password</label>
+            <label for="signup-password">${t("password")}</label>
             <input id="signup-password" name="password" type="password" autocomplete="new-password" required />
           </div>
-          <button class="button" type="submit">Sign In</button>
+          <button class="button" type="submit">${t("signIn")}</button>
         </form>
-        <p class="auth-switch">Already have an account? <button class="link-button" data-nav="login">Log in</button></p>
+        <p class="auth-switch">${t("alreadyHaveAccountQuestion")} <button class="link-button" data-nav="login">${t("logIn")}</button></p>
       </section>
     </div>
   `;
@@ -544,9 +929,9 @@ function renderSignup() {
     state.profile = { ...state.profile, id: makePatientCode(), name, email, phone };
     saveState();
     showModal(
-      "Confirm your email",
-      `<p>We sent a confirmation link to ${escapeHtml(email)}. Open it, then log in to continue.</p>`,
-      [["Log in", "button", () => {
+      t("confirmEmailTitle"),
+      `<p>${t("confirmEmailBody")} ${escapeHtml(email)}.</p>`,
+      [[t("logIn"), "button", () => {
         closeModal();
         navigate("login");
       }]],
@@ -560,21 +945,21 @@ function renderLogin() {
     <div class="auth-page">
       <section class="auth-card">
         <img class="auth-logo" src="assets/logo-mark.png" alt="Patient DZ" />
-        <h1 id="login-title">Log in</h1>
-        <p class="meta">Welcome back to Patient DZ.</p>
+        <h1 id="login-title">${t("loginTitle")}</h1>
+        <p class="meta">${t("loginDescription")}</p>
         <form class="auth-form" data-auth-form="login">
           <div class="field">
-            <label for="login-email">Email</label>
+            <label for="login-email">${t("email")}</label>
             <input id="login-email" name="email" type="email" autocomplete="email" required />
           </div>
           <div class="field">
-            <label for="login-password">Password</label>
+            <label for="login-password">${t("password")}</label>
             <input id="login-password" name="password" type="password" autocomplete="current-password" required />
           </div>
-          <button class="button" type="submit">Log In</button>
+          <button class="button" type="submit">${t("logIn")}</button>
         </form>
-        <button class="link-button" data-nav="forgot">Forgot password?</button>
-        <p class="auth-switch">Don't have an account? <button class="link-button" data-nav="signup">Create account</button></p>
+        <button class="link-button" data-nav="forgot">${t("forgotPassword")}</button>
+        <p class="auth-switch">${t("dontHaveAccountQuestion")} <button class="link-button" data-nav="signup">${t("createAccount")}</button></p>
       </section>
     </div>
   `;
@@ -597,7 +982,7 @@ function renderLogin() {
     await loadCloudState();
     render();
     navigate("home");
-    toast("Logged in");
+    toast(t("loggedIn"));
   });
   bindCommonActions(screens.login);
 }
@@ -607,16 +992,16 @@ function renderForgot() {
     <div class="auth-page">
       <section class="auth-card">
         <img class="auth-logo" src="assets/logo-mark.png" alt="Patient DZ" />
-        <h1 id="forgot-title">Reset password</h1>
-        <p class="meta">Enter your email to prepare a password reset flow.</p>
+        <h1 id="forgot-title">${t("resetPassword")}</h1>
+        <p class="meta">${t("resetDescription")}</p>
         <form class="auth-form" data-auth-form="forgot">
           <div class="field">
-            <label for="forgot-email">Email</label>
+            <label for="forgot-email">${t("email")}</label>
             <input id="forgot-email" name="email" type="email" autocomplete="email" required />
           </div>
-          <button class="button" type="submit">Send Reset Link</button>
+          <button class="button" type="submit">${t("sendResetLink")}</button>
         </form>
-        <p class="auth-switch">Remembered it? <button class="link-button" data-nav="login">Log in</button></p>
+        <p class="auth-switch">${t("rememberedIt")} <button class="link-button" data-nav="login">${t("logIn")}</button></p>
       </section>
     </div>
   `;
@@ -635,7 +1020,7 @@ function renderForgot() {
       return;
     }
 
-    toast("Password reset email sent");
+    toast(t("resetEmailSent"));
     navigate("login");
   });
   bindCommonActions(screens.forgot);
@@ -649,38 +1034,38 @@ function renderHome() {
     <div class="hero">
       <div class="page-head">
         <div>
-          <p class="eyebrow">Patient Dashboard</p>
-          <h1 id="home-title">Welcome, ${escapeHtml(firstName(state.profile.name))}</h1>
-          <p>Manage appointments and follow your place in the queue.</p>
+          <p class="eyebrow">${t("patientDashboard")}</p>
+          <h1 id="home-title">${t("welcome")}, ${escapeHtml(firstName(state.profile.name))}</h1>
+          <p>${t("homeDescription")}</p>
         </div>
       </div>
 
       <section class="summary-panel" aria-label="Today's appointment">
         <div class="row">
-          <h2>Today's Appointment</h2>
+          <h2>${t("todaysAppointment")}</h2>
           ${todayAppointment ? statusBadge(todayAppointment) : ""}
         </div>
-        ${todayAppointment ? appointmentSummary(todayAppointment) : `<p class="empty">No appointment today.</p>`}
+        ${todayAppointment ? appointmentSummary(todayAppointment) : `<p class="empty">${t("noAppointmentToday")}</p>`}
         ${
           todayAppointment
             ? `<div class="actions">
-                <button class="button" data-action="checkin" data-id="${todayAppointment.id}">Check In</button>
-                <button class="ghost" data-nav="queue">Queue</button>
+                <button class="button" data-action="checkin" data-id="${todayAppointment.id}">${t("checkIn")}</button>
+                <button class="ghost" data-nav="queue">${t("queue")}</button>
               </div>`
-            : `<button class="button" data-nav="search">Search Doctors</button>`
+            : `<button class="button" data-nav="search">${t("searchDoctors")}</button>`
         }
       </section>
 
       <div class="quick-grid">
         <button class="quick-card" data-nav="appointments">
           ${iconList()}
-          <strong>See appointments</strong>
-          <span class="meta">${upcoming.length} upcoming or pending</span>
+          <strong>${t("seeAppointments")}</strong>
+          <span class="meta">${upcoming.length} ${t("upcomingOrPending")}</span>
         </button>
         <button class="quick-card" data-nav="search">
           ${iconSearch()}
-          <strong>Search doctors</strong>
-          <span class="meta">Find doctors across Algeria</span>
+          <strong>${t("searchDoctors")}</strong>
+          <span class="meta">${t("findDoctorsAcross")}</span>
         </button>
       </div>
     </div>
@@ -707,14 +1092,14 @@ function renderSearch() {
   screens.search.innerHTML = `
     <div class="page-head">
       <div>
-        <h1 id="search-title">Search doctors</h1>
-        <p>Find doctors and dentists all around Algeria.</p>
+        <h1 id="search-title">${t("searchDoctors")}</h1>
+        <p>${t("findDoctorsAlgeria")}</p>
       </div>
     </div>
     <div class="filters">
       <label class="search-field">
         ${iconSearch()}
-        <input id="doctor-search" value="${escapeHtml(searchQuery)}" placeholder="Search by doctor, specialty, city" />
+        <input id="doctor-search" value="${escapeHtml(searchQuery)}" placeholder="${t("searchPlaceholder")}" />
       </label>
       <div class="filter-row">
         <select id="specialty-filter" aria-label="Specialty" ${doctors.length ? "" : "disabled"}>${options(specialties, selectedSpecialty)}</select>
@@ -722,7 +1107,7 @@ function renderSearch() {
       </div>
     </div>
     <div class="result-grid">
-      ${filteredDoctors.map(doctorCard).join("") || `<p class="empty">${doctors.length ? "No doctors match these filters." : "Doctor directory is connected to Supabase and waiting for verified doctors."}</p>`}
+      ${filteredDoctors.map(doctorCard).join("") || `<p class="empty">${doctors.length ? t("noDoctorsMatch") : t("noVerifiedDoctors")}</p>`}
     </div>
   `;
 
@@ -754,7 +1139,7 @@ function doctorCard(doctor) {
         <span class="badge">${nextAvailability(doctor)}</span>
       </div>
       <p class="meta">${doctor.bio}</p>
-      <button class="ghost doctor-card-action" data-action="select-doctor" data-id="${doctor.id}">Check availability</button>
+      <button class="ghost doctor-card-action" data-action="select-doctor" data-id="${doctor.id}">${t("checkAvailability")}</button>
     </article>
   `;
 }
@@ -762,7 +1147,7 @@ function doctorCard(doctor) {
 function renderBooking() {
   const doctor = findDoctor(selectedDoctorId) || doctors[0];
   if (!doctor) {
-    screens.booking.innerHTML = `<p class="empty">No doctor selected.</p>`;
+    screens.booking.innerHTML = `<p class="empty">${t("noDoctorSelected")}</p>`;
     return;
   }
   selectedDoctorId = doctor.id;
@@ -783,10 +1168,10 @@ function bookingPanel(doctor) {
     <section class="availability" aria-label="Book ${doctor.name}">
       <div class="page-head">
         <div>
-          <h1 id="booking-title">Book ${doctor.name}</h1>
-          <p>Pick an available day and time.</p>
+          <h1 id="booking-title">${t("book")} ${doctor.name}</h1>
+          <p>${t("pickDayTime")}</p>
         </div>
-        <button class="ghost compact" data-nav="search">Back</button>
+        <button class="ghost compact" data-nav="search">${t("back")}</button>
       </div>
       <div class="doctor-detail">
         <div class="row">
@@ -794,12 +1179,12 @@ function bookingPanel(doctor) {
             <h2>${doctor.name}</h2>
             <p class="meta">${doctor.specialty} - ${doctor.location}</p>
           </div>
-          <button class="ghost" data-action="doctor-contact" data-id="${doctor.id}">Contact</button>
+          <button class="ghost" data-action="doctor-contact" data-id="${doctor.id}">${t("contact")}</button>
         </div>
         <p class="meta">${doctor.bio}</p>
       </div>
 
-      <h2>Choose a day</h2>
+      <h2>${t("chooseDay")}</h2>
       <div class="calendar-grid">
         ${dates.map((date) => `
           <button class="date-button ${date.iso === selectedDateIso ? "active" : ""} ${date.available ? "" : "inactive"}" data-action="select-date" data-date="${date.iso}" ${date.available ? "" : "disabled"}>
@@ -807,16 +1192,16 @@ function bookingPanel(doctor) {
           </button>`).join("")}
       </div>
 
-      <h2>Choose a time</h2>
+      <h2>${t("chooseTime")}</h2>
       <div class="slot-grid">
         ${slots.map((slot) => {
           const booked = isDoctorSlotBooked(doctor, selectedDateIso, slot) || isSlotTaken(doctor.id, selectedDateIso, slot);
           return `<button class="slot-button ${selectedSlot === slot ? "active" : ""} ${booked ? "booked" : ""}" data-action="select-slot" data-slot="${slot}" ${booked ? "disabled" : ""}>${slot}</button>`;
-        }).join("") || `<p class="empty">This doctor does not work on the selected day.</p>`}
+        }).join("") || `<p class="empty">${t("doctorNotWorking")}</p>`}
       </div>
 
-      <button class="button" data-action="book" ${selectedSlot ? "" : "disabled"}>Confirm Appointment</button>
-      <p class="small-note">Your booking waits for the doctor's approval.</p>
+      <button class="button" data-action="book" ${selectedSlot ? "" : "disabled"}>${t("confirmAppointment")}</button>
+      <p class="small-note">${t("bookingApproval")}</p>
     </section>
   `;
 }
@@ -831,15 +1216,15 @@ function renderAppointments() {
   screens.appointments.innerHTML = `
     <div class="page-head">
       <div>
-        <h1 id="appointments-title">Appointments</h1>
-        <p>Review bookings, check in, or cancel when allowed.</p>
+        <h1 id="appointments-title">${t("appointments")}</h1>
+        <p>${t("appointmentsDescription")}</p>
       </div>
     </div>
     <div class="tabs" role="tablist">
-      ${filters.map((filter) => `<button class="pill-tab ${filter === appointmentFilter ? "active" : ""}" data-action="filter-appointments" data-filter="${filter}">${filter}</button>`).join("")}
+      ${filters.map((filter) => `<button class="pill-tab ${filter === appointmentFilter ? "active" : ""}" data-action="filter-appointments" data-filter="${filter}">${filterLabel(filter)}</button>`).join("")}
     </div>
     <div class="stack">
-      ${appointments.map(appointmentCard).join("") || `<p class="empty">No appointments in this view.</p>`}
+      ${appointments.map(appointmentCard).join("") || `<p class="empty">${t("noAppointmentsView")}</p>`}
     </div>
   `;
 
@@ -857,16 +1242,16 @@ function appointmentCard(appointment) {
         <div>
           <strong>${doctor.name}</strong>
           <p class="meta">${doctor.specialty} - ${doctor.location}</p>
-          <p class="meta">${formatDate(appointment.date)} at ${appointment.time}</p>
+          <p class="meta">${formatDate(appointment.date)} ${t("at")} ${appointment.time}</p>
         </div>
         ${statusBadge(appointment)}
       </div>
       <div class="actions">
-        <button class="button" data-action="checkin" data-id="${appointment.id}" ${checkInDisabled ? "disabled" : ""}>Check In</button>
-        <button class="ghost" data-action="go-queue" data-id="${appointment.id}" ${appointment.queuePosition ? "" : "disabled"}>Queue</button>
-        <button class="danger" data-action="cancel" data-id="${appointment.id}" ${cancelDisabled ? "disabled" : ""}>Cancel</button>
+        <button class="button" data-action="checkin" data-id="${appointment.id}" ${checkInDisabled ? "disabled" : ""}>${t("checkIn")}</button>
+        <button class="ghost" data-action="go-queue" data-id="${appointment.id}" ${appointment.queuePosition ? "" : "disabled"}>${t("queue")}</button>
+        <button class="danger" data-action="cancel" data-id="${appointment.id}" ${cancelDisabled ? "disabled" : ""}>${t("cancel")}</button>
       </div>
-      ${cancelDisabled && appointment.status !== "cancelled" ? `<p class="small-note">Cancel is locked inside 48 hours of the appointment.</p>` : ""}
+      ${cancelDisabled && appointment.status !== "cancelled" ? `<p class="small-note">${t("cancelLocked")}</p>` : ""}
     </article>
   `;
 }
@@ -879,14 +1264,14 @@ function renderQueue() {
   screens.queue.innerHTML = `
     <div class="page-head">
       <div>
-        <h1 id="queue-title">Queue</h1>
-        <p>Follow your visit status after check-in.</p>
+        <h1 id="queue-title">${t("queue")}</h1>
+        <p>${t("queueDescription")}</p>
       </div>
     </div>
     ${
       appointment
         ? queueView(appointment)
-        : `<p class="empty">No active queue yet. Check in from today's appointment when it is available.</p>`
+        : `<p class="empty">${t("noActiveQueue")}</p>`
     }
   `;
 
@@ -905,19 +1290,19 @@ function queueView(appointment) {
         <div>
           <strong>${doctor.name}</strong>
           <p class="meta">${doctor.specialty} - ${doctor.location}</p>
-          <p class="meta">${formatDate(appointment.date)} at ${appointment.time}</p>
+          <p class="meta">${formatDate(appointment.date)} ${t("at")} ${appointment.time}</p>
         </div>
-        <button class="ghost" data-action="open-map" data-id="${doctor.id}">Map</button>
+        <button class="ghost" data-action="open-map" data-id="${doctor.id}">${t("map")}</button>
       </div>
       <div class="actions">
-        <button class="ghost" data-action="doctor-contact" data-id="${doctor.id}">Contact</button>
+        <button class="ghost" data-action="doctor-contact" data-id="${doctor.id}">${t("contact")}</button>
         <button class="button" data-action="advance-status">${label}</button>
       </div>
-      <p class="meta">Status: <strong>${label}</strong></p>
+      <p class="meta">${t("status")}: <strong>${label}</strong></p>
       <div class="queue-places">
         ${places.map((place) => `<div class="place ${place === position ? "you" : ""}">${place}</div>`).join("")}
       </div>
-      <p class="small-note">Your place changes when the doctor updates patient status.</p>
+      <p class="small-note">${t("queueNote")}</p>
     </article>
   `;
 }
@@ -926,34 +1311,47 @@ function renderProfile() {
   screens.profile.innerHTML = `
     <div class="page-head">
       <div>
-        <h1 id="profile-title">Profile</h1>
-        <p>Update personal information stored on this device.</p>
+        <h1 id="profile-title">${t("profile")}</h1>
+        <p>${t("profileDescription")}</p>
       </div>
     </div>
+    <section class="profile-panel language-panel">
+      <div class="row">
+        <div>
+          <h2>${t("language")}</h2>
+          <p class="meta">${t(languageKey(currentLanguage))}</p>
+        </div>
+      </div>
+      <div class="language-options" role="group" aria-label="${t("language")}">
+        <button class="ghost ${currentLanguage === "fr" ? "active-option" : ""}" data-action="set-language" data-language="fr">${t("french")}</button>
+        <button class="ghost ${currentLanguage === "ar" ? "active-option" : ""}" data-action="set-language" data-language="ar">${t("arabic")}</button>
+        <button class="ghost ${currentLanguage === "en" ? "active-option" : ""}" data-action="set-language" data-language="en">${t("english")}</button>
+      </div>
+    </section>
     <section class="profile-panel">
       <form class="profile-form" id="profile-form">
         <div class="field">
-          <label for="profile-name">Name</label>
+          <label for="profile-name">${t("fullName")}</label>
           <input id="profile-name" name="name" value="${escapeHtml(state.profile.name)}" />
         </div>
         <div class="field">
-          <label for="profile-email">Email</label>
+          <label for="profile-email">${t("email")}</label>
           <input id="profile-email" name="email" type="email" value="${escapeHtml(state.profile.email)}" />
         </div>
         <div class="field">
-          <label for="profile-phone">Phone</label>
+          <label for="profile-phone">${t("phone")}</label>
           <input id="profile-phone" name="phone" value="${escapeHtml(state.profile.phone)}" />
         </div>
         <div class="field">
-          <label for="profile-extra">Other information</label>
+          <label for="profile-extra">${t("otherInfo")}</label>
           <textarea id="profile-extra" name="extra">${escapeHtml(state.profile.extra)}</textarea>
         </div>
-        <button class="button" type="submit">Confirm</button>
+        <button class="button" type="submit">${t("confirm")}</button>
       </form>
     </section>
     <div class="stack" style="margin-top: 12px">
-      <button class="ghost" data-action="change-password">Change Password</button>
-      <button class="danger" data-action="logout">Logout</button>
+      <button class="ghost" data-action="change-password">${t("changePassword")}</button>
+      <button class="danger" data-action="logout">${t("logout")}</button>
     </div>
   `;
 
@@ -970,7 +1368,7 @@ function renderProfile() {
     saveState();
     await saveProfileToSupabase();
     render();
-    toast("Profile updated");
+    toast(t("profileUpdated"));
   });
   bindCommonActions(screens.profile);
 }
@@ -1015,10 +1413,11 @@ async function handleAction(button) {
   if (action === "go-queue") navigate("queue");
   if (action === "advance-status") await advanceQueueStatus();
   if (action === "doctor-contact") showDoctorContact(id);
-  if (action === "open-map") toast("Map preview is a placeholder until maps are connected");
-  if (action === "change-password") toast("Password change needs backend auth later");
+  if (action === "open-map") toast(t("mapPlaceholder"));
+  if (action === "change-password") toast(t("passwordBackend"));
   if (action === "logout") await logout();
-  if (action === "contact-us") showModal("Contact us", `<p>Email: support@patientdz.com<br>Phone: +213 555 000 202</p>`, [["OK", "button", closeModal]]);
+  if (action === "contact-us") showModal(t("contactUsTitle"), `<p>Email: support@patientdz.com<br>${t("phone")}: +213 555 000 202</p>`, [[t("ok"), "button", closeModal]]);
+  if (action === "set-language") setLanguage(button.dataset.language);
 }
 
 async function bookSelectedAppointment() {
@@ -1041,9 +1440,9 @@ async function bookSelectedAppointment() {
   saveState();
   selectedSlot = null;
   render();
-  showModal("Booking submitted", `<p>Your booking with ${doctor.name} on ${formatDate(appointment.date)} at ${appointment.time} is waiting doctor's approval.</p>`, [
+  showModal(t("booked"), `<p>${t("bookingApproval")}<br>${doctor.name}<br>${formatDate(appointment.date)} ${t("at")} ${appointment.time}</p>`, [
     ["OK", "button", closeModal],
-    ["Appointments", "ghost", () => {
+    [t("appointments"), "ghost", () => {
       closeModal();
       navigate("appointments");
     }],
@@ -1054,11 +1453,11 @@ function confirmCancel(id) {
   const appointment = findAppointment(id);
   const doctor = findDoctor(appointment.doctorId);
   showModal(
-    "Cancel appointment?",
-    `<p>${doctor.name}<br>${formatDate(appointment.date)} at ${appointment.time}<br>${doctor.location}</p>`,
+    t("cancelAppointmentTitle"),
+    `<p>${doctor.name}<br>${formatDate(appointment.date)} ${t("at")} ${appointment.time}<br>${doctor.location}</p>`,
     [
-      ["No", "ghost", closeModal],
-      ["Yes, cancel", "danger", () => cancelAppointment(id)],
+      [t("no"), "ghost", closeModal],
+      [t("yesCancel"), "danger", () => cancelAppointment(id)],
     ],
   );
 }
@@ -1073,11 +1472,11 @@ async function cancelAppointment(id) {
   saveState();
   render();
   showModal(
-    "Appointment canceled",
-    `<p>Your appointment with ${doctor.name} on ${formatDate(appointment.date)} at ${appointment.time} was canceled.</p>`,
+    t("appointmentCanceledTitle"),
+    `<p>${doctor.name}<br>${formatDate(appointment.date)} ${t("at")} ${appointment.time}</p>`,
     [
-      ["OK", "button", closeModal],
-      ["Book another", "ghost", () => {
+      [t("ok"), "button", closeModal],
+      [t("bookAnother"), "ghost", () => {
         closeModal();
         navigate("search");
       }],
@@ -1096,7 +1495,7 @@ async function checkIn(id) {
   saveState();
   render();
   navigate("queue");
-  toast("Checked in for today's appointment");
+  toast(t("checkedInToday"));
 }
 
 async function advanceQueueStatus() {
@@ -1117,7 +1516,7 @@ async function advanceQueueStatus() {
 
 function showDoctorContact(id) {
   const doctor = findDoctor(id);
-  showModal("Contact doctor", `<p>${doctor.name}<br>${doctor.contact}<br>${doctor.location}</p>`, [["OK", "button", closeModal]]);
+  showModal(t("contactDoctorTitle"), `<p>${doctor.name}<br>${doctor.contact}<br>${doctor.location}</p>`, [[t("ok"), "button", closeModal]]);
 }
 
 function showModal(title, body, actions) {
@@ -1153,9 +1552,9 @@ function toast(message) {
 function requireSupabase() {
   if (supabaseClient) return true;
   showModal(
-    "Connect Supabase",
-    `<p>Add your Supabase project URL and anon key in supabase-config.js, then refresh this page.</p>`,
-    [["OK", "button", closeModal]],
+    t("connectSupabaseTitle"),
+    `<p>${t("connectSupabaseBody")}</p>`,
+    [[t("ok"), "button", closeModal]],
   );
   return false;
 }
@@ -1166,7 +1565,7 @@ async function logout() {
   state = loadState();
   render();
   navigate("start");
-  toast("Logged out");
+  toast(t("loggedOut"));
 }
 
 function activeAppointments() {
@@ -1198,7 +1597,7 @@ function getBookableDates(doctor) {
     return {
       iso: toIsoDate(date),
       label: String(date.getDate()),
-      day: date.toLocaleDateString("en", { weekday: "short" }),
+      day: date.toLocaleDateString(currentLanguage === "ar" ? "ar-DZ" : currentLanguage === "fr" ? "fr-DZ" : "en", { weekday: "short" }),
       available,
     };
   });
@@ -1218,7 +1617,7 @@ function isDoctorSlotBooked(doctor, date, slot) {
 
 function nextAvailability(doctor) {
   const next = getBookableDates(doctor).find((date) => date.available);
-  return next ? `${next.day} ${next.label}` : "Soon";
+  return next ? `${next.day} ${next.label}` : t("soon");
 }
 
 function isSlotTaken(doctorId, date, slot) {
@@ -1235,7 +1634,7 @@ function appointmentSummary(appointment) {
   return `
     <div>
       <strong>${doctor.name}</strong>
-      <p class="meta">${doctor.specialty} - ${formatDate(appointment.date)} at ${appointment.time}</p>
+      <p class="meta">${doctor.specialty} - ${formatDate(appointment.date)} ${t("at")} ${appointment.time}</p>
       <p class="meta">${doctor.location}</p>
     </div>
   `;
@@ -1243,25 +1642,60 @@ function appointmentSummary(appointment) {
 
 function statusBadge(appointment) {
   const className = appointment.status === "pending" ? "pending" : appointment.status === "cancelled" ? "cancelled" : appointment.checkedIn ? "checked" : "";
-  const label = appointment.status === "confirmed" && appointment.checkedIn ? "Checked in" : titleCase(appointment.status);
+  const label = appointment.status === "confirmed" && appointment.checkedIn ? t("checkedIn") : statusLabel(appointment.status);
   return `<span class="badge ${className}">${label}</span>`;
 }
 
+function statusLabel(status) {
+  const labels = {
+    pending: t("pending"),
+    confirmed: t("confirmed"),
+    cancelled: t("cancelled"),
+  };
+  return labels[status] || titleCase(status);
+}
+
+function queueStatusLabel(status) {
+  const labels = {
+    waiting: t("waiting"),
+    "checked in": t("checkedIn"),
+    "in consultation": t("inConsultation"),
+    "checked out": t("checkedOut"),
+    "not checked in": t("notCheckedIn"),
+  };
+  return labels[status] || titleCase(status);
+}
+
+function filterLabel(filter) {
+  const labels = {
+    All: t("all"),
+    Past: t("past"),
+    Pending: t("pending"),
+    Upcoming: t("upcoming"),
+    Cancelled: t("cancelled"),
+  };
+  return labels[filter] || filter;
+}
+
+function languageKey(language) {
+  return { fr: "french", ar: "arabic", en: "english" }[language] || "french";
+}
+
 function queueLabel(appointment) {
-  return titleCase(appointment?.queueStatus || state.queueStatus);
+  return queueStatusLabel(appointment?.queueStatus || state.queueStatus);
 }
 
 function findDoctor(id) {
   return doctors.find((doctor) => doctor.id === id) || fallbackDoctors.find((doctor) => doctor.id === id) || {
     id,
-    name: "Doctor",
-    specialty: "Doctor",
-    location: "Algeria",
+    name: t("doctor"),
+    specialty: t("doctor"),
+    location: t("algeria"),
     bio: "",
     days: [],
     slots: [],
     booked: [],
-    contact: "Contact unavailable",
+    contact: t("contactUnavailable"),
   };
 }
 
@@ -1321,7 +1755,8 @@ function minutesToTime(value) {
 }
 
 function formatDate(iso) {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("en", {
+  const locale = currentLanguage === "ar" ? "ar-DZ" : currentLanguage === "fr" ? "fr-DZ" : "en";
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(locale, {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -1333,7 +1768,7 @@ function titleCase(value) {
 }
 
 function options(values, selected) {
-  return values.map((value) => `<option value="${value}" ${value === selected ? "selected" : ""}>${value}</option>`).join("");
+  return values.map((value) => `<option value="${value}" ${value === selected ? "selected" : ""}>${value === "All" ? t("all") : value}</option>`).join("");
 }
 
 function escapeHtml(value) {

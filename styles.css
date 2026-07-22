@@ -493,6 +493,24 @@ textarea:focus {
   gap: 10px;
 }
 
+.language-panel {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.language-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.active-option {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
 .field label {
   display: block;
   margin-bottom: 5px;
@@ -746,6 +764,16 @@ textarea:focus {
   text-decoration: underline;
 }
 
+[dir="rtl"] .search-field input {
+  padding-right: 42px;
+  padding-left: 11px;
+}
+
+[dir="rtl"] .search-field svg {
+  right: 12px;
+  left: auto;
+}
+
 @media (min-width: 980px) {
   .hero {
     max-width: 820px;
@@ -865,7 +893,8 @@ textarea:focus {
   }
 
   .actions,
-  .modal-actions {
+  .modal-actions,
+  .language-options {
     display: grid;
     grid-template-columns: 1fr;
   }
